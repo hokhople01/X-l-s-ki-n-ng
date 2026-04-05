@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Todo List jQuery</title>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+}
+
+.done {
+    background-color: #d1d5db; /* xám */
+    text-decoration: line-through;
+}
+
+#alert {
+    color: red;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Todo List</h2>
+
+<input type="text" id="taskInput" placeholder="Nhập công việc...">
+<button id="addTaskBtn">Thêm công việc</button>
+<button id="clearAllBtn">Xóa tất cả</button>
+
+<p id="alert"></p>
+
+<ul id="taskList"></ul>
+
+<script>
+
+$(document).ready(function(){
+
+    // Thêm công việc
+    $("#addTaskBtn").click(function(){
+
+        let task = $("#taskInput").val().trim();
+
+        if(task === ""){
+            $("#alert").text("Vui lòng nhập công việc");
+            return;
+        }
+
+        $("#alert").text("");
+
+        let li = `
+            <li>
+                ${task}
+                <button class="deleteBtn">[Xóa]</button>
+            </li>
+        `;
+
+        $("#taskList").append(li);
+
+        $("#taskInput").val(""); // clear input
+    });
+
+    // Xóa 1 item (event delegation)
+    $(document).on("click", ".deleteBtn", function(){
+        $(this).parent().remove();
+    });
+
+    // Double click -> đánh dấu hoàn thành
+    $(document).on("dblclick", "#taskList li", function(){
+        $(this).toggleClass("done");
+    });
+
+    // Xóa tất cả
+    $("#clearAllBtn").click(function(){
+        $("#taskList").empty();
+    });
+
+});
+
+</script>
+
+</body>
+</html>
